@@ -1,0 +1,146 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: rgb(12, 16, 20);
+    color: #f3f3f3;
+}
+
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    background: rgb(12, 16, 20);
+    color: #f3f3f3;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* NAVBAR */
+nav {
+    background: rgb(18, 24, 29);
+    color: #f3f3f3;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgb(61, 70, 80);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    text-decoration: none;
+    color: #f3f3f3;
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd000;
+}
+
+/* FORMS */
+form textarea,
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+form button {
+    background: #008cff;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #0056b3;
+}
+
+/* POSTS */
+
+.feed {
+
+    margin-top: 20px;
+}
+
+.post {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+    background: rgb(12, 16, 20);
+    color: #f3f3f3;
+}
+
+.post img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.post-content {
+    width: 100%;
+}
+
+.post-content p {
+    margin: 5px 0;
+    white-space: pre-line;
+}
+
+/* PROFILE */
+.profile-header {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-header img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-info h2 {
+    margin-bottom: 5px;
+    font-size: 24px;
+}
+
+.profile-info p {
+    color: #666;
+}
+
+/* LINKS */
+a {
+    color: #007bff;
+    margin-right: 5px;
+    margin-left: 5px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+#like-button {
+    all: unset;
+    cursor: pointer;
+    font-size: 20px;
+}

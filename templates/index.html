@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+{% if session.get('user_id') %}
+<h1>Welcome {{ session['username'] }}</h1>
+{% else %}
+<h1>Welcome to Insta Lite</h1>
+{% endif %}
+<br><br>
+
+{% if session.get('user_id') %}
+<div class="create-post">
+    <h3>Create a Post</h3>
+    <br>
+
+    <form action="{{ url_for('create_post') }}" method="POST">
+        <textarea name="body" rows="3" placeholder="What's on your mind?" required></textarea><br>
+        <button type="submit">Post</button>
+    </form>
+</div>
+{% endif %}
+<br>
+<hr>
+
+<div class="feed">
+    <h3>Recent Posts</h3>
+    <br>
+
+    {% for post in posts %}
+    <div class="post">
+
+        <img src="{{ url_for('static', filename='uploads/profile_pics/' + post.author.profile_image) }}">
+
+        <div class="post-content">
+            <strong>{{ post.author.username }}</strong>
+            {% if user and user.id != post.author.id %}
+            <form method="POST" action="{{ url_for('follow_user', user_id=post.author.id) }}"
+                style="display:inline; margin-left: 10px;">
+                <button type="submit" style="font-size: 0.8em; padding: 2px 5px;">
+                    {% if user.is_following(post.author) %}
+                    Unfollow
+                    {% else %}
+                    Follow
+                    {% endif %}
+                </button>
+            </form>
+            {% endif %}
+            <br>
+
+
+            <br>
+            <small style="font-size:12px;">{{ post.timestamp.strftime('%Y-%m-%d %H:%M') }}</small>
+            <br>
+            <br>
+            <p style="white-space: pre-line;">{{ post.body }}</p>
+            <br>
+            <hr>
+            <br>
+
+            <!-- Like button -->
+            <form method="POST" action="{{ url_for('like_post', post_id=post.id) }}">
+                <button id="like-button" type="submit">❤️</button>
+                <big style="margin-left:5px;">
+                    {{ post.likes|length }} Like{{ 's' if post.likes|length != 1 }}
+                </big>
+            </form>
+
+            <br>
+
+            <hr>
+            <br>
+
+            <!-- COMMENTS -->
+            <h3>Comments</h3>
+
+            {% for comment in post.comments %}
+            <p>
+                <strong>{{ comment.user.username }}</strong>:
+                {{ comment.body }}
+            </p>
+            {% else %}
+            <p>No comments yet.</p>
+            {% endfor %}
+
+            <!-- COMMENT FORM -->
+            {% if session.get("user_id") %}
+            <form method="POST" action="{{ url_for('comment_post', post_id=post.id) }}">
+                <input type="text" name="body" placeholder="Add a comment..." required>
+                <button type="submit">Comment</button>
+            </form>
+            {% endif %}
+
+        </div>
+    </div>
+    <br>
+
+    {% else %}
+    <p>No posts yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

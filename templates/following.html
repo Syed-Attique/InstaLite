@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Users followed by {{ user.username }}</h2>
+<br>
+
+<div class="user-list">
+    {% for follow in user.following %}
+    <div class="user-item"
+        style="border-bottom: 1px solid #ddd; padding: 10px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <img src="{{ url_for('static', filename='uploads/profile_pics/' + follow.followed.profile_image) }}"
+                width="40" height="40" style="border-radius: 50%;">
+            <a href="{{ url_for('profile', user_id=follow.followed.id) }}"><strong>{{ follow.followed.username
+                    }}</strong></a>
+        </div>
+
+        {% if session["user_id"] == user.id %}
+        <form method="POST" action="{{ url_for('follow_user', user_id=follow.followed.id) }}">
+            <button type="submit">Unfollow</button>
+        </form>
+        {% endif %}
+    </div>
+    {% else %}
+    <p>Not following anyone yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
